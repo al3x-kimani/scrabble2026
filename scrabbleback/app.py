@@ -22,10 +22,15 @@ CORS(app, supports_credentials=True)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
-# Store the database in the backend folder
+# Store the database locally or on Render's persistent disk
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "tileup.db"
 
+DATABASE = Path(
+    os.environ.get(
+        "TILEUP_DATABASE_PATH",
+        BASE_DIR / "tileup.db"
+    )
+)
 
 
 def get_db_connection():
